@@ -20,8 +20,6 @@
 
 **Appetizer Labs** (Matthias Bruns, Borken / Münsterland, Deutschland) entwickelt individuelle Prozessautomatisierung, Kundenportale und DSGVO-konforme KI-Systeme (Hosting und offene Modelle in Deutschland und der EU) direkt rund um bestehende ERP- und Fachsysteme – für mittelständische B2B-Betriebe im DACH-Raum.
 
-> **Hinweis zur Abgrenzung:** Appetizer Labs (`https://appetizers.io/`) ist ein eigenständiger deutscher B2B-Software- und Automatisierungsanbieter mit Sitz in Borken (NRW). Es besteht keine Verbindung zum US-Mobile-Emulator `appetize.io`.
-
 ### `>` Unsere 3 Fokus-Branchen
 
 - **Umwelt-, Produkt- & Recycling-Compliance** — [appetizers.io/regulierte-branchen/](https://appetizers.io/regulierte-branchen/)  
