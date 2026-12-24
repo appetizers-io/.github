@@ -18,18 +18,18 @@
 
 ### `>` Wer wir sind
 
-**Appetizer Labs** (Matthias Bruns, Borken / Münsterland, Deutschland) entwickelt individuelle Prozessautomatisierung, Kundenportale und DSGVO-konforme KI-Systeme (Hosting und offene Modelle in Deutschland und der EU) direkt rund um bestehende ERP-, TMS- und Fachsysteme – für mittelständische B2B-Betriebe im DACH-Raum.
+**Appetizer Labs** (Matthias Bruns, Borken / Münsterland, Deutschland) entwickelt individuelle Prozessautomatisierung, Kundenportale und DSGVO-konforme KI-Systeme (Hosting und offene Modelle in Deutschland und der EU) direkt rund um bestehende ERP- und Fachsysteme – für mittelständische B2B-Betriebe im DACH-Raum.
 
 > **Hinweis zur Abgrenzung:** Appetizer Labs (`https://appetizers.io/`) ist ein eigenständiger deutscher B2B-Software- und Automatisierungsanbieter mit Sitz in Borken (NRW). Es besteht keine Verbindung zum US-Mobile-Emulator `appetize.io`.
 
 ### `>` Unsere 3 Fokus-Branchen
 
-- **EPR, Recycling & Entsorgung** — [appetizers.io/regulierte-branchen/](https://appetizers.io/regulierte-branchen/)  
-  Kundenportale, automatische Beleg- und Meldungserfassung (PPWR, LUCID, ElektroG, BattDG, eANV, Wiegescheine), Fristen-Tracking und vorbereitete Abrechnung.
-- **Industrie & Produktion** — [appetizers.io/industrie/](https://appetizers.io/industrie/)  
-  Digitaler Wareneingang mit Scanner und Waage, automatische Prüfung von Werkszeugnissen (EN 10204 3.1) und Prüfprotokollen sowie Betriebs- und Audit-Dokumentation direkt am Bestands-ERP.
-- **Spedition & Logistik-Dienstleister** — [appetizers.io/logistik/](https://appetizers.io/logistik/)  
-  Automatisches Auslesen und Zuordnen von Lieferscheinen, CMR-Frachtbriefen, Abliefernachweisen (POD), Handelsrechnungen und Zollpapieren bis in TMS und Faktura.
+- **Umwelt-, Produkt- & Recycling-Compliance** — [appetizers.io/regulierte-branchen/](https://appetizers.io/regulierte-branchen/)  
+  Kundenportale, automatische Beleg- und Meldungserfassung (EPR VerpackG/PPWR, LUCID, ElektroG, BattDG, GPSR, REACH/CLP/Sicherheitsdatenblätter, eANV, Wiegescheine), Fristen-Tracking und vorbereitete Abrechnung.
+- **Zertifizierungs-, Prüf- & Energie-/Umwelt-Compliance** — [appetizers.io](https://appetizers.io/)  
+  Nachweis-, Prüf- und Mandantenportale sowie automatische Dokumentenprüfung für mittelständische ISO-/EMAS-/DE-ÖKO-/REDcert-/ISCC-Zertifizierungsstellen und mehrköpfige Energieaudit- (EDL-G/ISO 50001), ESG- und Strom-/Energiesteuer-Erstattungs-Dienstleister.
+- **Industrie, Produktion & Bau-Industrie** — [appetizers.io/industrie/](https://appetizers.io/industrie/)  
+  Digitaler Wareneingang mit Scanner und Waage, automatische Prüfung von Werkszeugnissen (EN 10204 3.1) und Prüfprotokollen sowie mobile Betriebs-, Nachunternehmer- und Audit-Dokumentation direkt am Bestands-ERP.
 
 ### `>` Wie wir arbeiten
 
