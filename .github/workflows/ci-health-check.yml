@@ -38,9 +38,12 @@ concurrency:
 jobs:
   health:
     name: CI Health Check
-    # Draft pull requests run nothing: the gate would only bill minutes
-    # waiting for CI that skips drafts too, and a draft cannot be merged.
-    if: ${{ !github.event.pull_request.draft }}
+    # Do NOT skip draft PRs with a job-level `if:`: GitHub treats `skipped` as
+    # passing for required status checks, and ruleset `workflows` rules do not
+    # re-fire on `ready_for_review`. Failing closed inside the step ensures a
+    # draft converted to ready_for_review stays BLOCKED until a new push or a
+    # re-run verifies all sibling checks (re-runs check live `pulls.get().draft`
+    # so re-running after ready_for_review succeeds cleanly).
     # Private org repos use our Proxmox ARC scale set; public repos stay on
     # free GitHub-hosted runners so untrusted forks never touch the LAN runner.
     # Private org repos use the dedicated zero-DinD appetizers-gate pool so the
@@ -56,6 +59,26 @@ jobs:
             const pr = context.payload.pull_request;
             if (!pr) {
               core.info('Not a pull_request event; nothing to gate.');
+              return;
+            }
+            // Query live PR state rather than trusting the webhook payload so
+            // re-running this job after converting a draft PR to ready_for_review
+            // evaluates sibling checks instead of seeing stale `draft: true`.
+            let isDraft = Boolean(pr.draft);
+            try {
+              const { data: livePr } = await github.rest.pulls.get({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+              });
+              isDraft = Boolean(livePr.draft);
+            } catch (error) {
+              core.warning(`Could not fetch live PR draft state (falling back to event payload): ${error instanceof Error ? error.message : String(error)}`);
+            }
+            if (isDraft) {
+              const msg = 'Draft pull request — failing closed so GitHub does not record a passing `skipped` check across `ready_for_review`. Mark the PR ready for review and push a commit or re-run CI Health Check.';
+              await core.summary.addRaw(`### CI Health Check blocked (Draft PR)\n\n${msg}`).write();
+              core.setFailed(msg);
               return;
             }
             const sha = pr.head.sha;
