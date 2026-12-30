@@ -41,9 +41,9 @@ jobs:
     # Draft pull requests run nothing: the gate would only bill minutes
     # waiting for CI that skips drafts too, and a draft cannot be merged.
     if: ${{ !github.event.pull_request.draft }}
-    # GitHub-hosted: the ARC scale sets ran on the integration cluster, which
-    # is gone, and a gate that cannot get a runner blocks every merge.
-    runs-on: ubuntu-latest
+    # Private org repos use our Proxmox ARC scale set; public repos stay on
+    # free GitHub-hosted runners so untrusted forks never touch the LAN runner.
+    runs-on: ${{ github.event.repository.private && 'appetizers-self-hosted' || 'ubuntu-latest' }}
     # Just above the 10-minute wait for sibling checks below.
     timeout-minutes: 12
     steps:
