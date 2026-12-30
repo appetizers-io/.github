@@ -43,12 +43,14 @@ jobs:
     if: ${{ !github.event.pull_request.draft }}
     # Private org repos use our Proxmox ARC scale set; public repos stay on
     # free GitHub-hosted runners so untrusted forks never touch the LAN runner.
-    runs-on: ${{ github.event.repository.private && 'appetizers-self-hosted' || 'ubuntu-latest' }}
-    # Just above the 10-minute wait for sibling checks below.
-    timeout-minutes: 12
+    # Private org repos use the dedicated zero-DinD appetizers-gate pool so the
+    # gate never queues behind heavy DinD build pods or steals a build slot.
+    runs-on: ${{ github.event.repository.private && 'appetizers-gate' || 'ubuntu-latest' }}
+    # Just above the wait deadline below (40m on local Proxmox = 0 EUR; 10m on ubuntu-latest).
+    timeout-minutes: ${{ github.event.repository.private && 45 || 12 }}
     steps:
       - name: Wait for sibling checks/statuses and verify none failed
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const pr = context.payload.pull_request;
@@ -64,11 +66,10 @@ jobs:
             const IGNORE = [SELF, 'coderabbit', 'copilot'];
             const SETTLE_MS = 20000;        // let sibling checks/statuses register
             const POLL_MS = 15000;
-            // 10 minutes. The gate bills runner minutes while it only waits, so
-            // it does not sit out slow sibling CI: if a check is still running
-            // when the deadline passes, the gate fails and is re-run once that
-            // check has finished.
-            const DEADLINE = Date.now() + 10 * 60 * 1000;
+            // 10 minutes on GitHub-hosted runners (saves billed minutes); 40 minutes
+            // on our local Proxmox appetizers-gate pool where waiting costs 0 EUR.
+            const DEADLINE_MIN = ${{ github.event.repository.private && 40 || 10 }};
+            const DEADLINE = Date.now() + DEADLINE_MIN * 60 * 1000;
             // Conclusions/states that should block a merge.
             const BAD = new Set(['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure', 'stale', 'error']);
             // Identifies this job's own comment so repeated runs edit one comment
@@ -196,7 +197,7 @@ jobs:
                 await fail(
                   'CI Health Check timed out',
                   pending,
-                  'These checks had not finished within 10 minutes. Re-run this check once they have; a wedged or never-started job blocks the merge exactly as a failing one does.',
+                  `These checks had not finished within ${DEADLINE_MIN} minutes. Re-run this check once they have; a wedged or never-started job blocks the merge exactly as a failing one does.`,
                 );
                 return;
               }
